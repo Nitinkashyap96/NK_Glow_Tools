@@ -1,0 +1,738 @@
+set cut_paste_input [stack 0]
+version 13.0 v10
+push $cut_paste_input
+Group {
+ name NK_SimpleExpoGlow3
+ tile_color 0xff
+ note_font "Verdana Bold"
+ note_font_color 0xfefeffff
+ selected true
+ xpos -220
+ ypos -322
+ lifetimeStart 1
+ lifetimeEnd 100
+ lock_connections true
+ addUserKnob {20 NK_SimpleExpoGlow}
+ addUserKnob {4 mergeType l "Merge Operation" M {Screen Plus}}
+ mergeType Plus
+ addUserKnob {26 ""}
+ addUserKnob {6 GlowColor_panelDropped l "panel dropped state" -STARTLINE +HIDDEN}
+ addUserKnob {7 GlowGain l "Glow Gain" R 0 10}
+ GlowGain 3.9
+ addUserKnob {7 GlowSize R 0 1000}
+ GlowSize 975
+ addUserKnob {26 ""}
+ addUserKnob {6 effectonly l "effect only" +STARTLINE}
+ addUserKnob {26 ""}
+ addUserKnob {6 EnableTolerance l "Enable Tolerance" -STARTLINE}
+ addUserKnob {6 DebugTolerance l "Debug Tolerance" -STARTLINE}
+ addUserKnob {7 GlowTolerance R 0 25}
+ GlowTolerance 2.6
+ addUserKnob {26 ""}
+ addUserKnob {7 srcblack l "src black" R 0 4}
+ srcblack 0.86
+ addUserKnob {7 srcwhite l "src white" R 0 4}
+ srcwhite 1.88
+ addUserKnob {6 clampbox l clamp -STARTLINE}
+ addUserKnob {7 response R 0 4}
+ response 1.46
+ addUserKnob {26 ""}
+ addUserKnob {18 GlowColor l "Glow Color"}
+ GlowColor 0.44
+ addUserKnob {6 GlowColor_panelDropped l "panel dropped state" -STARTLINE +HIDDEN}
+ addUserKnob {7 Brightness R 0 5}
+ Brightness 2.54
+ addUserKnob {7 GlowGamma l "Glow Gamma" R 0 5}
+ GlowGamma 1.62
+ addUserKnob {7 GlowSaturation R 0 5}
+ GlowSaturation 1.36
+ addUserKnob {26 ""}
+ addUserKnob {6 ClampHighlights l "Clamp Highlights" +STARTLINE}
+ ClampHighlights true
+ addUserKnob {7 HighlightsValue l "High lightsValue" R 0 25}
+ HighlightsValue 25
+ addUserKnob {26 ""}
+ addUserKnob {7 glowMix l Mix}
+ glowMix 1
+ addUserKnob {26 ""}
+ addUserKnob {6 EnableMask l "Enable Mask" -STARTLINE}
+ EnableMask true
+ addUserKnob {6 InvertMask l Invert -STARTLINE}
+ addUserKnob {26 ""}
+ addUserKnob {7 overscan R 0 1000}
+ overscan 100
+ addUserKnob {6 enableOverscan l enable -STARTLINE}
+ addUserKnob {26 ""}
+ addUserKnob {6 crop l "crop to format" -STARTLINE}
+ addUserKnob {6 CopyBBox l "Copy BBox" -STARTLINE}
+ CopyBBox true
+ addUserKnob {26 message01 l "" +STARTLINE T "<span style=\"color:#ffaf20;font-weight:bold;font-size:20px;font-family:sans-serif\">\nNitin Kashyap v.1.0\n</span>\n<br>\n<span style=\"color:#aaa;font-size:13px;font-family:sans-serif\">\nnukepedia\n\n<a href=\"https://www.nukepedia.com/search/?q=Nitin%20Kashyap\" target=\"_blank\" style=\"color:#4da6ff\">\nhttps://www.nukepedia.com/search/?q=Nitin%20Kashyap\n\n</a>\n</span>\n\n"}
+}
+ Input {
+  inputs 0
+  name Img
+  xpos -355
+  ypos -2019
+ }
+ Expression {
+  expr3 a==0?0:a
+  name Expression1
+  label "\[value Channel]"
+  xpos -355
+  ypos -1900
+ }
+ Dot {
+  name Dot5
+  note_font_size 22
+  xpos -321
+  ypos -1796
+ }
+set N96e07000 [stack 0]
+ Dot {
+  name Dot29
+  note_font_size 22
+  xpos -321
+  ypos -184
+ }
+set N96e07400 [stack 0]
+ Dot {
+  name Dot30
+  note_font_size 22
+  xpos -896
+  ypos -184
+ }
+ Crop {
+  box {0 0 {input.width} {input.height}}
+  name Crop1
+  xpos -930
+  ypos 1327
+ }
+push $N96e07000
+ Dot {
+  name Dot31
+  note_font_size 22
+  xpos 404
+  ypos -1796
+ }
+ Keyer {
+  operation "luminance key"
+  name Keyer1
+  xpos 370
+  ypos -1741
+ }
+ Premult {
+  name Premult1
+  xpos 370
+  ypos -1705
+ }
+ Dot {
+  name Dot6
+  note_font_size 22
+  xpos 404
+  ypos -1615
+ }
+set Nbe44ec00 [stack 0]
+ Dot {
+  name Dot9
+  xpos 540
+  ypos -1615
+ }
+ ColorCorrect {
+  offset {{"- parent.GlowTolerance"}}
+  name ColorCorrect1
+  xpos 506
+  ypos -1535
+ }
+ Dot {
+  name Dot10
+  xpos 540
+  ypos -1432
+ }
+push $Nbe44ec00
+ Switch {
+  inputs 2
+  which {{parent.EnableTolerance}}
+  name Switch3
+  tile_color 0xff2f00ff
+  label "Which: \[value which]"
+  xpos 370
+  ypos -1441
+ }
+ Clamp {
+  channels rgb
+  maximum {{parent.HighlightsValue}}
+  maximum_enable {{parent.ClampHighlights}}
+  name Clamp1
+  xpos 370
+  ypos -1391
+ }
+ Dot {
+  name Dot32
+  note_font_size 22
+  xpos 404
+  ypos -1316
+ }
+set Nbe47e400 [stack 0]
+ Dot {
+  name Dot33
+  xpos 270
+  ypos -1316
+ }
+ Saturation {
+  saturation 0
+  name Saturation1
+  label "Value: \[value saturation]"
+  note_font "Arial Black"
+  xpos 235
+  ypos -1291
+ }
+set Nbe47ec00 [stack 0]
+ Grade {
+  channels all
+  blackpoint {{parent.srcblack}}
+  whitepoint {{parent.srcwhite}}
+  gamma {{parent.response}}
+  white_clamp {{parent.clampbox}}
+  name Grade1
+  note_font "Arial Black"
+  note_font_size 12
+  xpos 235
+  ypos -1234
+ }
+push $Nbe47e400
+push $Nbe47ec00
+ Merge2 {
+  inputs 2
+  operation divide
+  name Merge12
+  label "mix: \[value mix] \[value also_merge] (\[value bbox])"
+  xpos 370
+  ypos -1289
+ }
+ Merge2 {
+  inputs 2
+  operation multiply
+  name Merge13
+  label "mix: \[value mix] \[value also_merge] (\[value bbox])"
+  xpos 370
+  ypos -1229
+ }
+ Dot {
+  name DebugTolerance
+  label DebugTolerance
+  note_font_size 22
+  xpos 404
+  ypos -1148
+ }
+set Nbe47fc00 [stack 0]
+ Dot {
+  name Dot12
+  note_font_size 22
+  xpos 2576
+  ypos -1148
+ }
+ Dot {
+  name Dot13
+  note_font_size 22
+  xpos 2576
+  ypos 1254
+ }
+ Constant {
+  inputs 0
+  color 1
+  name Constant1
+  label "Res: \[value width] * \[value height]"
+  xpos 3013
+  ypos -2014
+ }
+ Input {
+  inputs 0
+  name Mask
+  xpos 2810
+  ypos -2129
+  number 1
+ }
+ Switch {
+  inputs 2
+  which {{"\[exists parent.input1]? 0 : 1"}}
+  name Switch2
+  tile_color 0xff00ff
+  label "Which: \[value which]"
+  xpos 2810
+  ypos -1990
+ }
+ Invert {
+  channels rgba
+  name Invert1
+  xpos 2810
+  ypos -1850
+  disable {{"! parent.InvertMask"}}
+ }
+ Dot {
+  name Dot11
+  xpos 2844
+  ypos -834
+ }
+push $Nbe47fc00
+ Merge2 {
+  inputs 2
+  operation mask
+  name Merge3
+  label "mix: \[value mix] \[value also_merge] (\[value bbox])"
+  xpos 370
+  ypos -843
+  disable {{!parent.EnableMask x1 1}}
+ }
+ Dot {
+  name Dot7
+  note_font_size 22
+  xpos 404
+  ypos -580
+ }
+set Nbe4d0000 [stack 0]
+ Dot {
+  name Dot8
+  note_font_size 22
+  xpos 591
+  ypos -580
+ }
+set Nbe4d0400 [stack 0]
+ Dot {
+  name Dot14
+  xpos 755
+  ypos -580
+ }
+set Nbe4d0800 [stack 0]
+ Dot {
+  name Dot15
+  xpos 890
+  ypos -580
+ }
+set Nbe4d0c00 [stack 0]
+ Dot {
+  name Dot16
+  xpos 1034
+  ypos -580
+ }
+set Nbe4d1000 [stack 0]
+ Dot {
+  name Dot17
+  xpos 1180
+  ypos -580
+ }
+set Nbe4d1400 [stack 0]
+ Dot {
+  name Dot18
+  xpos 1319
+  ypos -580
+ }
+set Nbe4d1800 [stack 0]
+ Dot {
+  name Dot19
+  xpos 1460
+  ypos -580
+ }
+set Nbe4d1c00 [stack 0]
+ Dot {
+  name Dot27
+  xpos 1601
+  ypos -580
+ }
+ Blur {
+  size {{GlowSize==0?(GlowSize/12.5):(GlowSize*10)}}
+  name Blur5
+  label "Size: \[value size]"
+  xpos 1567
+  ypos -541
+ }
+ Multiply {
+  channels rgb
+  value {{Brightness==0?(Brightness/128):(Brightness/25)}}
+  name Multiply8
+  label "Value: \[value value]"
+  xpos 1567
+  ypos -492
+ }
+ Dot {
+  name Dot28
+  note_font_size 22
+  xpos 1601
+  ypos 192
+ }
+push $Nbe4d1c00
+ Blur {
+  size {{GlowSize==0?(GlowSize/12.5):(GlowSize*2.7)}}
+  name Blur14
+  label "Size: \[value size]"
+  xpos 1426
+  ypos -541
+ }
+ Multiply {
+  channels rgb
+  value {{Brightness==0?(Brightness/64):(Brightness/13.5)}}
+  name Multiply7
+  label "Value: \[value value]"
+  xpos 1426
+  ypos -491
+ }
+ Dot {
+  name Dot26
+  note_font_size 22
+  xpos 1460
+  ypos 156
+ }
+push $Nbe4d1800
+ Blur {
+  size {{GlowSize==0?(GlowSize/12.5):(GlowSize*1.7)}}
+  name Blur1
+  label "Size: \[value size]"
+  xpos 1285
+  ypos -546
+ }
+ Multiply {
+  channels rgb
+  value {{Brightness==0?(Brightness/32):(Brightness/10.7)}}
+  name Multiply6
+  label "Value: \[value value]"
+  xpos 1285
+  ypos -494
+ }
+ Dot {
+  name Dot25
+  note_font_size 22
+  xpos 1319
+  ypos 120
+ }
+push $Nbe4d1400
+ Blur {
+  size {{GlowSize==0?(GlowSize/12.5):(GlowSize/1.6)}}
+  name Blur4
+  label "Size: \[value size]"
+  xpos 1146
+  ypos -545
+ }
+ Multiply {
+  channels rgb
+  value {{Brightness==0?(Brightness/16):(Brightness/6)}}
+  name Multiply5
+  label "Value: \[value value]"
+  xpos 1146
+  ypos -493
+ }
+ Dot {
+  name Dot21
+  note_font_size 22
+  xpos 1180
+  ypos 84
+ }
+push $Nbe4d1000
+ Blur {
+  size {{GlowSize==0?(GlowSize/2.5):(GlowSize/3.3333)}}
+  name Blur3
+  label "Size: \[value size]"
+  xpos 1000
+  ypos -549
+ }
+ Multiply {
+  channels rgb
+  value {{Brightness==0?(Brightness/8):(Brightness/4)}}
+  name Multiply4
+  label "Value: \[value value]"
+  xpos 1000
+  ypos -495
+ }
+ Dot {
+  name Dot22
+  note_font_size 22
+  xpos 1034
+  ypos 48
+ }
+push $Nbe4d0c00
+ Blur {
+  size {{"parent.GlowSize / 5"}}
+  name Blur2
+  label "Size: \[value size]"
+  xpos 856
+  ypos -546
+ }
+ Multiply {
+  channels rgb
+  value {{Brightness==0?(Brightness/4):(Brightness/3)}}
+  name Multiply3
+  label "Value: \[value value]"
+  xpos 856
+  ypos -498
+ }
+ Dot {
+  name Dot23
+  note_font_size 22
+  xpos 890
+  ypos 12
+ }
+push $Nbe4d0800
+ Blur {
+  size {{"parent.GlowSize / 10"}}
+  name Blur11
+  label "Size: \[value size]"
+  xpos 721
+  ypos -550
+ }
+ Multiply {
+  channels rgb
+  value {{Brightness==0?(Brightness/2):(Brightness/1.7)}}
+  name Multiply2
+  label "Value: \[value value]"
+  xpos 721
+  ypos -502
+ }
+ Dot {
+  name Dot24
+  note_font_size 22
+  xpos 755
+  ypos -24
+ }
+push $Nbe4d0400
+ Blur {
+  size {{"parent.GlowSize / 50"}}
+  name Blur10
+  label "Size: \[value size]"
+  xpos 557
+  ypos -553
+ }
+ Multiply {
+  channels rgb
+  value {{Brightness}}
+  name Multiply1
+  label "Value: \[value value]"
+  xpos 557
+  ypos -504
+ }
+ Dot {
+  name Dot20
+  xpos 591
+  ypos -60
+ }
+push $Nbe4d0000
+ Merge2 {
+  inputs 2
+  operation plus
+  name Merge2
+  label "mix: \[value mix] \[value also_merge] (\[value bbox])"
+  xpos 370
+  ypos -69
+ }
+ Merge2 {
+  inputs 2
+  operation plus
+  name Merge4
+  label "mix: \[value mix] \[value also_merge] (\[value bbox])"
+  xpos 370
+  ypos -33
+ }
+ Merge2 {
+  inputs 2
+  operation plus
+  name Merge5
+  label "mix: \[value mix] \[value also_merge] (\[value bbox])"
+  xpos 370
+  ypos 3
+ }
+ Merge2 {
+  inputs 2
+  operation plus
+  name Merge6
+  label "mix: \[value mix] \[value also_merge] (\[value bbox])"
+  xpos 370
+  ypos 39
+ }
+ Merge2 {
+  inputs 2
+  operation plus
+  name Merge7
+  label "mix: \[value mix] \[value also_merge] (\[value bbox])"
+  xpos 370
+  ypos 75
+ }
+ Merge2 {
+  inputs 2
+  operation plus
+  name Merge8
+  label "mix: \[value mix] \[value also_merge] (\[value bbox])"
+  xpos 370
+  ypos 111
+ }
+ Merge2 {
+  inputs 2
+  operation plus
+  name Merge9
+  label "mix: \[value mix] \[value also_merge] (\[value bbox])"
+  xpos 370
+  ypos 147
+ }
+ Merge2 {
+  inputs 2
+  operation plus
+  name Merge10
+  label "mix: \[value mix] \[value also_merge] (\[value bbox])"
+  xpos 370
+  ypos 183
+ }
+ ColorCorrect {
+  gain {{parent.GlowColor} {parent.GlowColor} {parent.GlowColor} 0}
+  name ColorCorrect2
+  xpos 370
+  ypos 301
+ }
+ Multiply {
+  channels alpha
+  value 0.1
+  name Multiply9
+  label "Value: \[value value]"
+  xpos 370
+  ypos 342
+ }
+ ColorCorrect {
+  saturation {{parent.GlowSaturation}}
+  gamma {{parent.GlowGamma}}
+  gain {{parent.GlowGain}}
+  name ColorCorrect3
+  xpos 370
+  ypos 390
+ }
+ Multiply {
+  value {{glowMix==0?(glowMix):(glowMix/2.5)}}
+  name Multiply10
+  label "Value: \[value value]"
+  xpos 370
+  ypos 427
+ }
+ Expression {
+  expr0 isnan(r)?0:r
+  expr1 isnan(g)?0:g
+  expr2 isnan(b)?0:b
+  expr3 isnan(a)?0:a
+  name Expression2
+  label NanToBlack
+  xpos 370
+  ypos 475
+ }
+ Dot {
+  name Dot4
+  note_font_size 22
+  xpos 404
+  ypos 541
+ }
+set Nc0021800 [stack 0]
+ Dot {
+  name Dot34
+  note_font_size 22
+  xpos 404
+  ypos 785
+ }
+push $N96e07400
+ Dot {
+  name Dot35
+  note_font_size 22
+  xpos -136
+  ypos -184
+ }
+ Shuffle {
+  red black
+  green black
+  blue black
+  name Shuffle2
+  tile_color 0x8e3669ff
+  label kill-rgb
+  note_font Verdana
+  note_font_size 15
+  xpos -170
+  ypos 608
+  disable {{!parent.effectonly}}
+ }
+ Remove {
+  operation keep
+  channels rgb
+  name Remove2
+  tile_color 0x8e3669ff
+  label "\[value channels]"
+  note_font Verdana
+  xpos -170
+  ypos 659
+  disable {{!parent.effectonly}}
+ }
+ Dot {
+  name Dot2
+  note_font_size 22
+  xpos -136
+  ypos 740
+ }
+set Nc005ec00 [stack 0]
+ Merge2 {
+  inputs 2
+  operation plus
+  Achannels rgb
+  name Merge11
+  label "mix: \[value mix] \[value also_merge] (\[value bbox])"
+  xpos -170
+  ypos 770
+ }
+ Dot {
+  name Dot36
+  xpos -136
+  ypos 1027
+ }
+push $Nc0021800
+ Dot {
+  name Dot1
+  note_font_size 22
+  xpos -321
+  ypos 541
+ }
+push $Nc005ec00
+ Merge2 {
+  inputs 2
+  operation screen
+  Achannels rgb
+  name Merge1
+  label "mix: \[value mix] \[value also_merge] (\[value bbox])"
+  xpos -355
+  ypos 731
+ }
+ Switch {
+  inputs 2
+  which {{mergeType}}
+  name Switch5
+  tile_color 0xff2f00ff
+  label "Which: \[value which]"
+  xpos -355
+  ypos 1018
+ }
+ Switch {
+  inputs 2
+  which {{parent.DebugTolerance}}
+  name Switch4
+  tile_color 0xff2f00ff
+  label "Which: \[value which]"
+  xpos -355
+  ypos 1245
+ }
+ CopyBBox {
+  inputs 2
+  name CopyBBox1
+  xpos -355
+  ypos 1327
+  disable {{!parent.CopyBBox}}
+ }
+ Crop {
+  box {{parent.crop?0:-parent.overscan x151 104} {parent.crop?0:-parent.overscan x151 -312} {parent.crop?width:width+parent.overscan x151 2348} {parent.crop?height:height+parent.overscan x151 1380}}
+  name CropOverscan
+  xpos -355
+  ypos 1384
+  disable {{"!parent.enableOverscan && !parent.crop"}}
+ }
+ Output {
+  name Output1
+  xpos -355
+  ypos 1485
+ }
+end_group
