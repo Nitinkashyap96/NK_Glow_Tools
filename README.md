@@ -1,1 +1,1 @@
-# NK_SimpleExpoGlow
+# NK_SimpleExpoGlow Gizmos
